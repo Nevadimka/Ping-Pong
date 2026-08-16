@@ -1,14 +1,5 @@
 from pygame import *
 
-window_size = (700, 500)
-window = display.set_mode(window_size)
-display.set_caption('Пинг-Понг')
-window_color = (255, 255, 0)
-
-window.fill(window_color)
-
-clock = time.Clock()
-
 class Gamesprite(sprite.Sprite):
     def __init__(self, speed, player_image, player_x, player_y, size_x, size_y):
         super().__init__()
@@ -39,11 +30,32 @@ class Player(Gamesprite):
 FPS = 60
 game = True
 finish = False
+
+window_size = (700, 500)
+window = display.set_mode(window_size)
+display.set_caption('Пинг-Понг')
+window_color = (255, 255, 0)
+
+window.fill(window_color)
+
+clock = time.Clock()
+
+racket1 = Player(5, 'racket.png', 30, 200, 50, 150)
+racket2 = Player(5, 'racket.png', 620, 200, 50, 150)
+ball = Gamesprite(5, 'tenis_ball.png', 325, 225, 50, 50)
+
 while game:
     for events in event.get():
         if events.type == QUIT:
             game = False
 
+   if not finish:
+        window.fill(window_color)
+        racket2.update_l()
+        racket1.update_r()
+        ball.reset()
+        racket1.reset()
+        racket2.reset()
 
 
 
